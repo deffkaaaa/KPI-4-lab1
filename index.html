@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Елементи користувацького інтерфейсу</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      background: #eef3f8;
+      color: #333;
+    }
+    header {
+      background: #19183B;
+      color: #fff;
+      padding: 30px 20px;
+      text-align: center;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    h1 {
+      margin: 0;
+      font-size: 2.2em;
+    }
+    header p {
+      margin: 8px 0 0;
+      font-size: 1.1em;
+      opacity: 0.9;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+    section {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+      margin-bottom: 25px;
+      padding: 25px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    section:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+    }
+    h2 {
+      color: #19183B;
+      margin-top: 0;
+      font-size: 1.4em;
+    }
+    .example {
+      margin-top: 12px;
+      padding: 15px;
+      background: #f6f9fc;
+      border-radius: 12px;
+      border: 1px solid #e0e6ed;
+    }
+    button, input, select {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+    button {
+      background: #2a5d84;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    button:hover {
+      background: #1d4664;
+    }
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+    a {
+      color: #2a5d84;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    th {
+      background: #eaf2f9;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-direction: column;
+    }
+    .tabs input[type="radio"] {
+      display: none;
+    }
+    .tabs label {
+      padding: 8px 14px;
+      border-radius: 8px 8px 0 0;
+      background: #eaf2f9;
+      margin-right: 5px;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .tabs label:hover {
+      background: #d3e4f5;
+    }
+    .tab-content {
+      border: 1px solid #ccc;
+      border-radius: 0 12px 12px 12px;
+      background: #fff;
+      padding: 15px;
+      margin-top: -1px;
+    }
+    .content {
+      display: none;
+    }
+    #tab1:checked ~ .tab-content #content1 {
+      display: block;
+    }
+    #tab2:checked ~ .tab-content #content2 {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Елементи користувацького інтерфейсу</h1>
+    <p>Огляд та приклади основних UI компонентів</p>
+  </header>
+
+  <div class="container">
+    <section>
+      <h2>1. Радіокнопка (Radiobutton)</h2>
+      <p>Дозволяє вибрати лише один варіант з кількох можливих. Вибір одного автоматично скасовує інший.</p>
+      <div class="example">
+        <form>
+          <label><input type="radio" name="team"> Porsche 911 GT3 RS</label><br>
+          <label><input type="radio" name="team"> Mercedes AMG GT63s</label>
+        </form>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Прапорець (Checkbox)</h2>
+      <p>Дозволяє обрати одну або кілька опцій одночасно. Не є взаємовиключними.</p>
+      <div class="example">
+        <form>
+          <label><input type="checkbox"> Ferrari LaFerrari</label><br>
+          <label><input type="checkbox"> Yamaha R7</label>
+        </form>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Текстове поле (Text input)</h2>
+      <p>Використовується для введення коротких текстових даних, наприклад імені чи пошти.</p>
+      <div class="example">
+        <input type="text" placeholder="Введіть своє ім’я">
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Вкладки (Tabs)</h2>
+      <p>Організовують контент у панелі, між якими можна перемикатись без перезавантаження сторінки.</p>
+      <div class="example tabs">
+        <input type="radio" id="tab1" name="tab-group" checked>
+        <label for="tab1">Вкладка 1</label>
+        <input type="radio" id="tab2" name="tab-group">
+        <label for="tab2">Вкладка 2</label>
+        <div class="tab-content">
+          <div class="content" id="content1">
+            <p>Це вміст першої вкладки. Тут можна розмістити текст чи зображення.</p>
+          </div>
+          <div class="content" id="content2">
+            <p>А це вміст другої вкладки. Вкладки зручні для поділу інформації.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Кнопка (Button)</h2>
+      <p>Елемент для виконання дій: відправки форми, збереження чи скасування.</p>
+      <div class="example">
+        <button>Активна</button>
+        <button disabled>Неактивна</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>6. Текстова мітка (Label)</h2>
+      <p>Пояснює або підписує інший елемент інтерфейсу (зазвичай поле вводу).</p>
+      <div class="example">
+        <label for="email">Емейл:</label>
+        <input type="email" id="email" placeholder="you@example.com">
+      </div>
+    </section>
+
+    <section>
+      <h2>7. Посилання (Link)</h2>
+      <p>Перенаправляє користувача на інший ресурс чи сторінку.</p>
+      <div class="example">
+        <a href="https://google.com" target="_blank">Відкрити Google</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>8. Підказка (Tooltip)</h2>
+      <p>Коротке пояснення, яке з’являється при наведенні миші.</p>
+      <div class="example">
+        <button title="Це підказка!">Наведи курсор</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>9. Список, що розкривається (Dropdown list)</h2>
+      <p>Дозволяє вибрати один варіант зі списку.</p>
+      <div class="example">
+        <select>
+          <option>Україна</option>
+          <option>Швейцарія</option>
+          <option>США</option>
+        </select>
+      </div>
+    </section>
+
+    <section>
+      <h2>10. Таблиця даних (Data grid)</h2>
+      <p>Відображає дані у вигляді таблиці, іноді з можливістю сортування та редагування.</p>
+      <div class="example">
+        <table>
+          <tr><th>ID</th><th>Ім’я</th><th>Email</th></tr>
+          <tr><td>1</td><td>Марія</td><td>maria@example.com</td></tr>
+          <tr><td>2</td><td>Олег</td><td>oleg@example.com</td></tr>
+        </table>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
